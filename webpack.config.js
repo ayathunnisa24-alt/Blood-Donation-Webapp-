@@ -8,7 +8,7 @@ module.exports = {
     path: path.resolve(__dirname, 'dist'),
     filename: 'assets/[name].[contenthash:8].js',
     clean: true,
-    publicPath: '/Blood-Donation-webapp-/',
+    publicPath: './',
   },
   resolve: {
     extensions: ['.js', '.jsx'],
