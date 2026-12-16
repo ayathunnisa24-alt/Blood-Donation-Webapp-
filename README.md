@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Blood Donors Registry and Emergency Blood Request System
 
 A responsive full-stack web application prototype designed to connect voluntary blood donors, patients, hospitals, blood banks, blood donation camp organizers, and rural/urban volunteers through one centralized platform.
@@ -46,3 +47,6 @@ cp .env.example .env
 npm install
 npm run dev
 ```
+=======
+# Blood-Donation-Webapp-
+>>>>>>> 4c727c68d46b3e9a24bdabf051ec5cf7ab37af4e
