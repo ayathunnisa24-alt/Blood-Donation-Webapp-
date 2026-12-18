@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import { initDatabase, isDbConnected } from './db/database.js';
@@ -13,8 +14,8 @@ app.use(
 );
 app.use(express.json());
 
-app.get('/api/health', (_req, res) => {
-  const dbOk = isDbConnected();
+app.get('/api/health', async (_req, res) => {
+  const dbOk = await isDbConnected();
   if (!dbOk) {
     return res.status(503).json({
       status: 'error',
@@ -37,12 +38,16 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ message: err.message || 'Internal server error' });
 });
 
-try {
-  initDatabase();
-  app.listen(PORT, () => {
-    console.log(`Backend API listening on http://localhost:${PORT}`);
-  });
-} catch (err) {
-  console.error('Database initialization failed:', err.message);
-  process.exit(1);
+async function start() {
+  try {
+    await initDatabase();
+    app.listen(PORT, () => {
+      console.log(`Backend API listening on http://localhost:${PORT}`);
+    });
+  } catch (err) {
+    console.error('Database initialization failed:', err.message);
+    process.exit(1);
+  }
 }
+
+start();
